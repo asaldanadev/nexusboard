@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NexusBoard 💻
 
-## Getting Started
+Sistema de gestión integrado que unifica el control de inventario y la contabilidad en un solo dashboard interactivo.
 
-First, run the development server:
+## Inicio rápido
 
+### Requisitos previos
+* Node.js (versión 18 o superior)
+* Instalar dependencias:
+  ```bash
+  npm install
+  ```
+
+### Ejecución en desarrollo
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+Abrir: [http://localhost:3000](http://localhost:3000)
+
+---
+
+## Credenciales Demo
+
+
+| Usuario | Contraseña |
+| :--- | :--- |
+| `admin` | `admin123` |
+
+---
+
+## Stack Tecnológico
+
+
+| Tecnología | Versión / Tipo |
+| :--- | :--- |
+| **Node.js** | v20.19.0 (LTS) |
+| **Next.js** | 15 (App Router) |
+| **React** | 19 |
+| **TypeScript** | Integrado |
+| **Tailwind CSS** | Estilos |
+| **Vercel** | Deployment |
+
+---
+
+## Estructura del Proyecto
+
+```text
+src/
+├── app/           # Páginas, rutas y layouts del sistema
+├── components/    # Componentes UI de la interfaz (Dashboard, Secciones)
+├── lib/           # Clientes API y lógica de peticiones (`api.ts`)
+└── types/         # Definiciones y tipos de TypeScript (`index.ts`)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Conectividad de APIs (Ecosistema)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+El dashboard consume e integra datos en tiempo real de los siguientes servicios externos:
 
-## Learn More
+### 📦 Inventory API
+API REST para control de inventario con validación de stock en tiempo real.
 
-To learn more about Next.js, take a look at the following resources:
+* **Endpoints consumidos:**
+  * `GET /api/products` (Listar todos)
+  * `GET /api/products/{id}` (Buscar por ID)
+  * `POST /api/products` (Crear producto)
+  * `POST /api/movements` (Registrar movimiento)
+  * `GET /api/movements/product/{id}` (Historial por producto)
+* 🔗 **Swagger UI:** [https://inventory-api-znoz.onrender.com/swagger-ui/index.html](https://inventory-api-znoz.onrender.com/swagger-ui/index.html)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 💼 Sistema Contable API
+API REST para gestión contable con regla de partida doble automatizada.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+* **Endpoints consumidos:**
+  * `GET /api/cuentas` (Listar cuentas y saldos)
+  * `GET /api/asientos` (Historial de asientos contables)
+  * `POST /api/asientos` (Registrar asiento con validación de partida doble)
+* 🔗 **Swagger UI:** [https://contabilidad-api-5hi2.onrender.com/swagger-ui/index.html](https://contabilidad-api-5hi2.onrender.com/swagger-ui/index.html)
 
-## Deploy on Vercel
+> 💡 *Nota sobre el despliegue: Las APIs están alojadas en Render (free tier). El primer request puede tardar aproximadamente 50 segundos en responder debido al encendido del servidor.*
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Autor
+
+[asaldanadev](https://github.com/asaldanadev)
+ 
